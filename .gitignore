@@ -1,2 +1,9 @@
 ﻿build/
 .tools/
+
+# Compiler and linker output that lands outside build/ (cl.exe without /Fo, quick experiments)
+*.obj
+*.o
+*.pdb
+*.ilk
+*.exe
