@@ -24,6 +24,30 @@ using chess3d::Move;
 
 namespace {
 
+// Russian names and move texts, as the rules library had them before the text moved to the UI (move_text.*).
+std::string pieceNameRu(chess3d::PieceType type) {
+    switch (type) {
+        case chess3d::PieceType::King: return "Король";
+        case chess3d::PieceType::Queen: return "Ферзь";
+        case chess3d::PieceType::Rook: return "Ладья";
+        case chess3d::PieceType::Bishop: return "Офицер";
+        case chess3d::PieceType::Knight: return "Конь";
+        case chess3d::PieceType::Pawn: return "Пешка";
+    }
+    return "?";
+}
+
+std::string moveText(const Board& before, const Move& m) {
+    const auto& p = before.at(m.from);
+    std::string text = p ? pieceNameRu(p->type) : std::string("?");
+    text += " " + chess3d::coordName(before, m.from) + " → " + chess3d::coordName(before, m.to);
+    if (m.castle) text += " (рокировка)";
+    else if (m.enPassant) text += " (взятие на проходе)";
+    else if (m.capture) text += " (взятие)";
+    if (m.promotion) text += " (превращение в ферзя)";
+    return text;
+}
+
 constexpr int kPanelWidth = 580;  // the move planes need 4 x 128 px plus gaps
 
 // Z axis shown as -4..+3; the view itself counts levels as indices 0..7.
@@ -260,7 +284,7 @@ void MainWindow::clearSelection() {
 }
 
 void MainWindow::playMove(const Move& m) {
-    history_.push_back(Record{board_, m, chess3d::moveText(board_, m)});
+    history_.push_back(Record{board_, m, moveText(board_, m)});
     board_.applyMove(m);
     clearSelection();
     state_ = board_.state();
@@ -312,7 +336,7 @@ void MainWindow::refresh() {
     QString planesTitle;
     if (selected_ >= 0) {
         if (const auto& piece = board_.at(selected_)) {
-            planesTitle = QString::fromUtf8(chess3d::pieceNameRu(piece->type).c_str()) + QStringLiteral(" ") +
+            planesTitle = QString::fromUtf8(pieceNameRu(piece->type).c_str()) + QStringLiteral(" ") +
                           QString::fromUtf8(chess3d::coordName(board_, selected_).c_str());
         }
     }
