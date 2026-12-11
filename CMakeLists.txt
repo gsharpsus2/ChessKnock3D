@@ -33,6 +33,10 @@ qt_add_executable(chess3d
     src/chess_view.hpp
     src/move_planes.cpp
     src/move_planes.hpp
+    src/move_text.cpp
+    src/move_text.hpp
+    src/ui_text.cpp
+    src/ui_text.hpp
     src/piece_art.cpp
     src/piece_art.hpp
     src/piece_art_data.hpp)

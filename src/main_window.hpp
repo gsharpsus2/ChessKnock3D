@@ -26,7 +26,7 @@ private:
     struct Record {
         chess3d::Board before;  // position before the move (for undo)
         chess3d::Move move;
-        std::string text;
+        QString text;
     };
 
     void newGame();
