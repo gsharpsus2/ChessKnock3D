@@ -42,7 +42,8 @@ QPainterPath pathOf(const float (&data)[N]) {
 // Index follows PieceType: King, Queen, Rook, Bishop, Knight, Pawn.
 const Outline& outlineOf(PieceType type) {
     using namespace chess3d::art;
-    static const std::array<Outline, 6> outlines = {
+    // clang-format off: one piece per line
+    static const std::array<Outline, chess3d::kPieceTypeCount> outlines = {
         Outline{pathOf(kKingFill), pathOf(kKingInk)},
         Outline{pathOf(kQueenFill), pathOf(kQueenInk)},
         Outline{pathOf(kRookFill), pathOf(kRookInk)},
@@ -50,6 +51,7 @@ const Outline& outlineOf(PieceType type) {
         Outline{pathOf(kKnightFill), pathOf(kKnightInk)},
         Outline{pathOf(kPawnFill), pathOf(kPawnInk)},
     };
+    // clang-format on
     return outlines[static_cast<std::size_t>(type)];
 }
 

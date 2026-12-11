@@ -161,11 +161,11 @@ MainWindow::MainWindow() {
         explodeLabel_->setText(QStringLiteral("Разнесение уровней: %1").arg(value / 10.0, 0, 'f', 1));
     });
     connect(focusSlider_, &QSlider::valueChanged, this, [this](int value) {
-        view_->setFocusLevel(value + board_.center());
+        view_->setFocusBoard(value + board_.center());
         focusLabel_->setText(QStringLiteral("Уровень: %1").arg(levelName(value)));
     });
     // PageUp / PageDown in the view move the slider too.
-    connect(view_, &ChessView::focusLevelChanged, this, [this](int index) {
+    connect(view_, &ChessView::focusBoardChanged, this, [this](int index) {
         focusSlider_->setValue(index - board_.center());
     });
 
@@ -193,7 +193,7 @@ void MainWindow::newGame() {
                              : QStringLiteral("3D шахматы 7×7×7 (классика без ферзей)"));
     focusSlider_->setRange(-c, n - 1 - c);
     focusSlider_->setValue(0);  // level 0, the king's level
-    view_->setFocusLevel(c);
+    view_->setFocusBoard(c);
     refresh();
 }
 
@@ -277,7 +277,7 @@ void MainWindow::refresh() {
         s.lastFrom = history_.back().move.from;
         s.lastTo = history_.back().move.to;
     }
-    view_->setViewState(std::move(s));
+    view_->setViewState(std::make_shared<const ChessView::ViewState>(std::move(s)));
 
     const QString side = board_.sideToMove() == Color::White ? QStringLiteral("белые")
                                                               : QStringLiteral("чёрные");
